@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chiamaka Henrietta | Social Media Manager & Brand Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF6F0;
+    --warm-white: #FFF9F2;
+    --deep: #1A1208;
+    --brown: #5C3D1E;
+    --terracotta: #C4622D;
+    --gold: #D4A853;
+    --soft-gold: #E8C980;
+    --muted: #8B7355;
+    --border: rgba(92,61,30,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--deep);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--terracotta);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease;
+  }
+  .cursor-follower {
+    width: 32px; height: 32px;
+    border: 1.5px solid var(--terracotta);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.35s ease, width 0.3s, height 0.3s;
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(250,246,240,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--deep);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--terracotta); font-style: italic; }
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 60px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,168,83,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-text { position: relative; z-index: 2; }
+  .hero-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-label::before {
+    content: '';
+    display: block;
+    width: 40px; height: 1px;
+    background: var(--terracotta);
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 6vw, 88px);
+    font-weight: 300;
+    line-height: 1.0;
+    color: var(--deep);
+    margin-bottom: 8px;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--terracotta);
+    font-weight: 300;
+  }
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(13px, 1.5vw, 18px);
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+  .hero-bio {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--brown);
+    max-width: 480px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--deep);
+    color: var(--cream);
+    padding: 16px 36px;
+    text-decoration: none;
+    border: none;
+    cursor: none;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--terracotta); }
+  .btn-secondary {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--deep);
+    text-decoration: none;
+    border-bottom: 2px solid var(--deep);
+    padding-bottom: 4px;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .btn-secondary:hover { color: var(--terracotta); border-color: var(--terracotta); }
+
+  .hero-image-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-top: 40px;
+  }
+  .hero-image-bg {
+    position: absolute;
+    bottom: 0;
+    width: 420px; height: 520px;
+    background: linear-gradient(145deg, var(--gold) 0%, var(--terracotta) 100%);
+    border-radius: 240px 240px 0 0;
+    opacity: 0.15;
+  }
+  .hero-image-frame {
+    position: relative;
+    z-index: 2;
+    width: 380px;
+    height: 500px;
+    overflow: hidden;
+    border-radius: 200px 200px 0 0;
+    border: 3px solid rgba(212,168,83,0.3);
+    box-shadow: 20px 20px 60px rgba(92,61,30,0.2), -10px -10px 40px rgba(212,168,83,0.1);
+  }
+  .hero-image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .hero-tag {
+    position: absolute;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    padding: 14px 20px;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--deep);
+    z-index: 3;
+    box-shadow: 0 8px 32px rgba(92,61,30,0.12);
+  }
+  .tag-left {
+    left: -30px;
+    top: 40%;
+    transform: rotate(-90deg) translateX(-50%);
+    transform-origin: left center;
+    white-space: nowrap;
+  }
+  .tag-right {
+    right: -20px;
+    bottom: 80px;
+  }
+
+  /* STATS */
+  .stats-bar {
+    background: var(--deep);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-top: 6px;
+  }
+  .stat-divider {
+    width: 1px; height: 50px;
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* SECTIONS SHARED */
+  section { padding: 120px 60px; }
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 30px; height: 1px;
+    background: var(--terracotta);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 4vw, 60px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--deep);
+    margin-bottom: 60px;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  /* ABOUT */
+  #about { background: var(--warm-white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-text p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--brown);
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+  .about-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .highlight-card {
+    border-left: 3px solid var(--gold);
+    padding: 20px 24px;
+    background: var(--cream);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .highlight-card:hover {
+    border-color: var(--terracotta);
+    transform: translateX(6px);
+  }
+  .highlight-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--deep);
+    margin-bottom: 6px;
+  }
+  .highlight-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* SERVICES */
+  #services { background: var(--cream); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+  }
+  .service-card {
+    background: var(--cream);
+    padding: 48px 40px;
+    transition: background 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 3px;
+    background: var(--terracotta);
+    transition: width 0.4s;
+  }
+  .service-card:hover { background: var(--warm-white); }
+  .service-card:hover::after { width: 100%; }
+  .service-icon {
+    font-size: 32px;
+    margin-bottom: 24px;
+    display: block;
+  }
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--deep);
+    margin-bottom: 16px;
+  }
+  .service-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  /* EXPERIENCE */
+  #experience { background: var(--warm-white); }
+  .timeline { max-width: 800px; }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 40px;
+    margin-bottom: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .timeline-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .timeline-period {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    padding-top: 4px;
+  }
+  .timeline-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--deep);
+    margin-bottom: 4px;
+  }
+  .timeline-company {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .timeline-content ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .timeline-content li {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--brown);
+    padding-left: 20px;
+    position: relative;
+  }
+  .timeline-content li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--terracotta);
+    font-size: 12px;
+  }
+
+  /* TOOLS */
+  #tools { background: var(--deep); padding: 100px 60px; }
+  #tools .section-label { color: var(--gold); }
+  #tools .section-label::before { background: var(--gold); }
+  #tools .section-title { color: var(--cream); }
+  #tools .section-title em { color: var(--gold); }
+  .tools-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .tool-badge {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 16px 28px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    transition: all 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .tool-badge::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(212,168,83,0.15), transparent);
+    transition: left 0.5s;
+  }
+  .tool-badge:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .tool-badge:hover::before { left: 100%; }
+
+  /* SKILLS */
+  #skills { background: var(--cream); }
+  .skills-wrap {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    max-width: 900px;
+  }
+  .skill-row { margin-bottom: 8px; }
+  .skill-name {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--deep);
+    margin-bottom: 8px;
+  }
+  .skill-bar {
+    height: 2px;
+    background: var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--terracotta), var(--gold));
+    transform-origin: left;
+    animation: fillBar 1.5s ease forwards;
+    animation-play-state: paused;
+  }
+  .skill-fill.animated { animation-play-state: running; }
+  @keyframes fillBar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--warm-white);
+    text-align: center;
+  }
+  #contact .section-label { justify-content: center; }
+  #contact .section-label::before { display: none; }
+  .contact-lead {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--brown);
+    max-width: 680px;
+    margin: 0 auto 60px;
+    line-height: 1.5;
+  }
+  .contact-cards {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+  }
+  .contact-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 28px 36px;
+    text-decoration: none;
+    transition: all 0.3s;
+    min-width: 200px;
+  }
+  .contact-card:hover {
+    border-color: var(--terracotta);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(92,61,30,0.12);
+  }
+  .contact-card-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .contact-card-value {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--deep);
+    font-weight: 500;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep);
+    padding: 32px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--cream);
+  }
+  footer .logo span { color: var(--gold); font-style: italic; }
+  footer p {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 20px 30px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 100px 30px 60px; gap: 60px; }
+    .hero-image-frame { width: 280px; height: 360px; }
+    .hero-image-bg { width: 300px; height: 380px; }
+    .tag-left, .tag-right { display: none; }
+    section { padding: 80px 30px; }
+    .about-grid, .services-grid { grid-template-columns: 1fr; gap: 40px; }
+    .skills-wrap { grid-template-columns: 1fr; }
+    .timeline-item { grid-template-columns: 1fr; gap: 12px; }
+    .stats-bar { padding: 32px 24px; }
+    .stat-divider { display: none; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+    #tools { padding: 80px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<nav>
+  <a href="#hero" class="nav-logo">Chiamaka<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#experience">Work</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="hero">
+  <div class="hero-text">
+    <div class="hero-label">Available for Remote Work</div>
+    <h1 class="hero-name">
+      Ifeadi<br><em>Chiamaka</em><br>Henrietta
+    </h1>
+    <p class="hero-title">Social Media Manager & Brand Strategist</p>
+    <p class="hero-bio">I craft compelling digital narratives that grow communities, build trust, and turn followers into loyal brand advocates. Blending strategy with storytelling to make your brand unforgettable online.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Let's Work Together</a>
+      <a href="#experience" class="btn-secondary">View My Work</a>
+    </div>
+  </div>
+
+  <div class="hero-image-wrap">
+    <div class="hero-image-bg"></div>
+    <div class="hero-tag tag-left">Social Media Manager</div>
+    <div class="hero-image-frame">
+      <img src="/mnt/user-data/uploads/ChatGPT_Image_Mar_10__2026__09_52_01_AM.png" alt="Chiamaka Henrietta" />
+    </div>
+    <div class="hero-tag tag-right">✦ Lagos, NG</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num">430+</span>
+    <span class="stat-label">Followers Grown</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="stat-num">90</span>
+    <span class="stat-label">Days to Results</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="stat-num">2+</span>
+    <span class="stat-label">Brands Managed</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="stat-num">6+</span>
+    <span class="stat-label">Certifications</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <h2 class="section-title">Strategy meets <em>storytelling</em></h2>
+  <div class="about-grid">
+    <div class="about-text fade-up">
+      <p>I'm a Social Media Manager and Brand Strategist with a passion for building meaningful digital communities. With hands-on experience across Instagram, TikTok, and Twitter, I understand what makes audiences pause, engage, and come back for more.</p>
+      <p>My approach combines data-driven strategy with authentic storytelling — because the best-performing content never feels like content. It feels like a conversation.</p>
+      <p>From crafting scroll-stopping reels to developing full content calendars, I bring creative precision and strategic clarity to every brand I work with.</p>
+    </div>
+    <div class="about-highlights fade-up">
+      <div class="highlight-card">
+        <h4>Content Creation</h4>
+        <p>Reels, carousels, behind-the-scenes, and brand storytelling that captures attention and drives action.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>Growth Strategy</h4>
+        <p>Proven track record of growing brand presence through strategic audience-focused content and community engagement.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>Performance Analysis</h4>
+        <p>Data-informed decisions. I track, analyze, and optimize every campaign for continuous improvement.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>Brand Voice</h4>
+        <p>I craft distinct, consistent brand voices that resonate deeply with target audiences across every platform.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What I Offer</div>
+  <h2 class="section-title">Services built for <em>impact</em></h2>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <span class="service-icon">📱</span>
+      <h3>Social Media Management</h3>
+      <p>End-to-end management of your Instagram, TikTok, and Twitter accounts — content planning, posting, engagement, and monthly reporting.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">🎬</span>
+      <h3>Content Creation</h3>
+      <p>High-quality reels, carousels, and static posts designed in Canva and edited in InShot/CapCut that stop the scroll and drive engagement.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">🗓️</span>
+      <h3>Content Strategy & Planning</h3>
+      <p>Monthly content calendars, campaign ideation, hashtag research, and trend-aligned planning that keeps your brand consistently visible.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">🏷️</span>
+      <h3>Brand Strategy</h3>
+      <p>Developing your brand voice, aesthetic, and messaging framework so every post feels intentional and builds long-term recognition.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">📊</span>
+      <h3>Analytics & Reporting</h3>
+      <p>Monthly performance reports with actionable insights on what's working, what's not, and how to grow faster.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">🤝</span>
+      <h3>Community Management</h3>
+      <p>Consistent engagement with your audience — responding to DMs, comments, and building a loyal community around your brand.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Work Experience</div>
+  <h2 class="section-title">Where I've made <em>impact</em></h2>
+  <div class="timeline">
+    <div class="timeline-item fade-up">
+      <div class="timeline-period">May 2025 – Present</div>
+      <div class="timeline-content">
+        <h3>Social Media Manager</h3>
+        <div class="timeline-company">Portable Feet · Remote</div>
+        <ul>
+          <li>Developed and executed a storytelling-driven content strategy centered on customer trust and product highlights</li>
+          <li>Created engaging reels, carousels, and behind-the-scenes videos showcasing the shoemaking process</li>
+          <li>Grew Instagram following from 89 to 430 in just 90 days, significantly boosting brand visibility</li>
+          <li>Analyzed post performance and implemented creative improvements to maximize engagement</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item fade-up">
+      <div class="timeline-period">Dec 2024 – Feb 2025</div>
+      <div class="timeline-content">
+        <h3>Social Media Assistant</h3>
+        <div class="timeline-company">Digital Neighbors · Remote</div>
+        <ul>
+          <li>Supported the social media team in planning weekly content across Instagram</li>
+          <li>Brainstormed creative ideas for campaigns, reels, and carousels</li>
+          <li>Conducted competitor and hashtag research to improve reach and content alignment</li>
+          <li>Created carousels and reels using Canva and InShot, ensuring visuals matched each brand's tone</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="section-label">My Toolkit</div>
+  <h2 class="section-title">Tools I work <em>with</em></h2>
+  <div class="tools-grid">
+    <div class="tool-badge">Meta Business Suite</div>
+    <div class="tool-badge">Canva</div>
+    <div class="tool-badge">PixelLab</div>
+    <div class="tool-badge">InShot</div>
+    <div class="tool-badge">Metricool</div>
+    <div class="tool-badge">Buffer</div>
+    <div class="tool-badge">Edits</div>
+    <div class="tool-badge">Google Workspace</div>
+    <div class="tool-badge">Notion</div>
+    <div class="tool-badge">Claude AI</div>
+    <div class="tool-badge">ChatGPT</div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Core Skills</div>
+  <h2 class="section-title">What I bring to <em>every brand</em></h2>
+  <div class="skills-wrap">
+    <div>
+      <div class="skill-row">
+        <div class="skill-name"><span>Content Creation</span><span>95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+      </div>
+      <div class="skill-row" style="margin-top:28px">
+        <div class="skill-name"><span>Canva & Visual Design</span><span>90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-row" style="margin-top:28px">
+        <div class="skill-name"><span>Content Strategy</span><span>88%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+      </div>
+      <div class="skill-row" style="margin-top:28px">
+        <div class="skill-name"><span>Reels & Video Editing</span><span>85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="skill-row">
+        <div class="skill-name"><span>Community Management</span><span>92%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+      </div>
+      <div class="skill-row" style="margin-top:28px">
+        <div class="skill-name"><span>Analytics & Reporting</span><span>80%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-row" style="margin-top:28px">
+        <div class="skill-name"><span>Brand Storytelling</span><span>93%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:93%"></div></div>
+      </div>
+      <div class="skill-row" style="margin-top:28px">
+        <div class="skill-name"><span>Caption & Copy Writing</span><span>87%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:87%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title">Let's build something <em>remarkable</em></h2>
+  <p class="contact-lead">"Every brand has a story. Let me help you tell yours in a way that builds community, drives growth, and leaves a lasting impression."</p>
+  <div class="contact-cards">
+    <a href="mailto:Ifeadichiamakahenrietta@gmail.com" class="contact-card">
+      <span class="contact-card-label">Email</span>
+      <span class="contact-card-value">Ifeadichiamakahenrietta@gmail.com</span>
+    </a>
+    <a href="tel:+2348058085460" class="contact-card">
+      <span class="contact-card-label">Phone</span>
+      <span class="contact-card-value">+234 805 808 5460</span>
+    </a>
+    <a href="https://x.com/IfeadiChiamaka" target="_blank" class="contact-card">
+      <span class="contact-card-label">Twitter / X</span>
+      <span class="contact-card-value">@IfeadiChiamaka</span>
+    </a>
+    <a href="#" class="contact-card">
+      <span class="contact-card-label">Location</span>
+      <span class="contact-card-value">Remote · Nigeria</span>
+    </a>
+  </div>
+  <a href="mailto:Ifeadichiamakahenrietta@gmail.com" class="btn-primary">Send Me a Message</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Chiamaka<span>.</span></div>
+  <p>© 2026 Ifeadi Chiamaka Henrietta. All rights reserved.</p>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const follower = document.getElementById('cursorFollower');
+  let mx = 0, my = 0, fx = 0, fy = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+  function animateFollower() {
+    fx += (mx - fx) * 0.12;
+    fy += (my - fy) * 0.12;
+    follower.style.left = fx + 'px';
+    follower.style.top = fy + 'px';
+    requestAnimationFrame(animateFollower);
+  }
+  animateFollower();
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Animate skill bars
+        const fills = entry.target.querySelectorAll('.skill-fill');
+        fills.forEach(f => f.classList.add('animated'));
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-up, #skills').forEach(el => observer.observe(el));
+
+  // Stagger fade-ups within sections
+  document.querySelectorAll('section').forEach(section => {
+    const items = section.querySelectorAll('.fade-up');
+    items.forEach((item, i) => {
+      item.style.transitionDelay = `${i * 0.12}s`;
+    });
+  });
+</script>
+</body>
+</html>
